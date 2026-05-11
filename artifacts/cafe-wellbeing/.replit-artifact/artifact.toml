@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "School Café Wellbeing"
+version = "1.0.0"
+id = "artifacts/cafe-wellbeing"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25988
+
+[services.development]
+run = "pnpm --filter @workspace/cafe-wellbeing run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/cafe-wellbeing", "run", "build" ]
+publicDir = "artifacts/cafe-wellbeing/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25988"
+BASE_PATH = "/"
