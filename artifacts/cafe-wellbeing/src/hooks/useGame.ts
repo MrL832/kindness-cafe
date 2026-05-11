@@ -2,6 +2,7 @@ import { useReducer, useEffect, useRef, useCallback } from 'react';
 import { GameState, LiveStudent, JournalEntry, ActiveDialog, DrinkType, StudentState } from '../game/types';
 import { STUDENT_TEMPLATES } from '../game/studentData';
 import { ENTRANCE, EXIT, QUEUE_POSITIONS, TABLE_POSITIONS } from '../game/positions';
+import { playCorrectDrinkSound, playServeDrinkSound } from '../game/sounds';
 
 const NUM_TABLES = TABLE_POSITIONS.length;
 const MAX_CONCURRENT = 3;
@@ -474,6 +475,14 @@ export function useGame() {
   }, []);
 
   const serveDrink = useCallback((drink: DrinkType) => {
+    const orderingStudent = studentsRef.current.find(s => s.state === 'ordering');
+    if (orderingStudent) {
+      if (drink === orderingStudent.favoriteDrink) {
+        playCorrectDrinkSound();
+      } else {
+        playServeDrinkSound();
+      }
+    }
     dispatch({ type: 'SERVE_DRINK', drink });
   }, []);
 
